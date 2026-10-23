@@ -333,7 +333,7 @@ function preencherSelect(id, itens) {
 }
 preencherSelect('f_unidade', LISTA_UNIDADES);
 preencherSelect('f_chefe', LISTA_CHEFES);
-preencherSelect('f_supervisao', LISTA_SUPERVISORES);
+preencherSelect('f_supervisao', LISTA_SUPERVISORES); fetch(APPS_SCRIPT_URL).then(r => r.json()).then(d => { [['f_unidade', d.unidades], ['f_chefe', d.chefes], ['f_supervisao', d.supervisores]].forEach(([id, lista]) => { if (lista && lista.length) { const sel = document.getElementById(id); const atual = sel.value; preencherSelect(id, lista); sel.value = atual; } }); }).catch(e => console.warn('Usando listas locais:', e));
 
 // ── QUESTÕES ──
 // Cada item pode ser um texto simples (resposta padrão SIM/NÃO/N-A) ou um objeto
